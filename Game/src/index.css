@@ -1,0 +1,547 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(-180deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(90deg); }
+}
+
+@keyframes float-delayed-2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-90deg); }
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.8), 0 0 60px rgba(168, 85, 247, 0.4); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px rgba(168, 85, 247, 0.5),
+                0 0 10px rgba(168, 85, 247, 0.3),
+                0 0 15px rgba(168, 85, 247, 0.1);
+  }
+  50% { 
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.8),
+                0 0 20px rgba(168, 85, 247, 0.6),
+                0 0 30px rgba(168, 85, 247, 0.4);
+  }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 8s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 10s ease-in-out infinite; }
+.animate-float-delayed-2 { animation: float-delayed-2 7s ease-in-out infinite; }
+.animate-gradient-x { 
+  background-size: 200% 200%;
+  animation: gradient-x 3s ease infinite;
+}
+.animate-glow { animation: glow 2s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+.board-theme {
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460) padding-box,
+              linear-gradient(45deg, #8b5cf6, #3b82f6, #06b6d4, #10b981) border-box;
+  box-shadow: 
+    0 0 30px rgba(139, 92, 246, 0.4),
+    0 0 60px rgba(59, 130, 246, 0.2),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid pattern overlay */
+.board-theme::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.board-theme::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.board-theme:hover::before {
+  transform: translateX(100%);
+}
+
+.board-theme:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 0 40px rgba(139, 92, 246, 0.6),
+    0 0 80px rgba(59, 130, 246, 0.3),
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    inset 0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+/* Neon Text for Score and Start Button */
+.neon-text {
+  text-shadow: 0 0 5px #a855f7, 0 0 10px #a855f7, 0 0 15px #c084fc;
+  color: #fff;
+}
+
+/* Red Neon for Game Over */
+.neon-text-red {
+  text-shadow: 0 0 5px #ef4444, 0 0 10px #ef4444, 0 0 15px #f87171;
+  color: #fff;
+  animation: flicker 1.5s infinite alternate;
+}
+
+/* Optional: a subtle flicker animation */
+@keyframes flicker {
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    text-shadow: 0 0 4px #ef4444, 0 0 11px #ef4444, 0 0 19px #f87171,
+      0 0 40px #f87171, 0 0 80px #f87171, 0 0 90px #f87171, 0 0 100px #f87171,
+      0 0 150px #f87171;
+  }
+  20%,
+  24%,
+  55% {
+    text-shadow: none;
+  }
+}
+
+.food-pulsate {
+  animation: pulsate 1.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 10px 5px #fca5a5, 0 0 20px 10px #f87171, 0 0 30px 15px #dc2626;
+  border-radius: 50%;
+}
+
+.food-body {
+  background-color: #ef4444; /* A brighter, more solid red */
+  border: 2px solid #b91c1c; /* A dark red border for depth */
+}
+
+.food-highlight {
+  background-color: rgba(255, 255, 255, 0.5); /* A subtle white highlight */
+  filter: blur(1px); /* Blurring the highlight to make it softer */
+}
+
+@keyframes pulsate {
+  from {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* --- All your existing CSS here, including .board-theme --- */
+
+/* Base style for all themes */
+.board-theme {
+  border: 4px solid #4a044e; /* Default border color */
+  border-radius: 10px;
+  box-shadow: 0 0 25px 5px rgba(100, 21, 255, 0.5),
+    0 0 40px 10px rgba(139, 92, 246, 0.3);
+  transition: all 0.5s ease-in-out;
+}
+
+/* Default Theme (unchanged) */
+.board-theme-default {
+  background: radial-gradient(circle, #1a1a2e 0%, #000 100%);
+}
+
+/* Garden Theme 🌳 */
+.board-theme-garden {
+  background-color: #38a169; /* a rich green */
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+  box-shadow: 0 0 25px 5px rgba(56, 161, 105, 0.5),
+    0 0 40px 10px rgba(56, 161, 105, 0.3);
+}
+
+/* Road Theme 🛣️ */
+.board-theme-road {
+  background-color: #2d3748; /* dark gray */
+  background-image: linear-gradient(
+      to right,
+      transparent 45%,
+      #f7fafc 45%,
+      #f7fafc 55%,
+      transparent 55%
+    ),
+    linear-gradient(#4a5568 1px, transparent 1px);
+  background-size: 100% 20px, 100% 20px;
+  box-shadow: 0 0 25px 5px rgba(45, 55, 72, 0.5),
+    0 0 40px 10px rgba(45, 55, 72, 0.3);
+}
+
+/* Space Theme 🚀 */
+.board-theme-space {
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  box-shadow: 0 0 25px 5px rgba(255, 255, 255, 0.2),
+    0 0 40px 10px rgba(255, 255, 255, 0.1);
+  background-image: radial-gradient(
+      2px 2px at 20px 30px,
+      #eee,
+      rgba(255, 255, 255, 0)
+    ),
+    radial-gradient(2px 2px at 40px 70px, #fff, rgba(255, 255, 255, 0)),
+    radial-gradient(2px 2px at 50px 160px, #ddd, rgba(255, 255, 255, 0)),
+    radial-gradient(2px 2px at 90px 40px, #fff, rgba(255, 255, 255, 0)),
+    radial-gradient(2px 2px at 130px 50px, #fff, rgba(255, 255, 255, 0));
+  background-size: 150px 150px;
+}
+
+/* Cyberpunk Theme 🤖 */
+.board-theme-cyberpunk {
+  background-color: #0b0c10;
+  background-image: linear-gradient(
+      0deg,
+      transparent 24%,
+      rgba(32, 222, 255, 0.1) 25%,
+      rgba(32, 222, 255, 0.1) 26%,
+      transparent 27%,
+      transparent 74%,
+      rgba(32, 222, 255, 0.1) 75%,
+      rgba(32, 222, 255, 0.1) 76%,
+      transparent 77%,
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      transparent 24%,
+      rgba(32, 222, 255, 0.1) 25%,
+      rgba(32, 222, 255, 0.1) 26%,
+      transparent 27%,
+      transparent 74%,
+      rgba(32, 222, 255, 0.1) 75%,
+      rgba(32, 222, 255, 0.1) 76%,
+      transparent 77%,
+      transparent
+    );
+  background-size: 50px 50px;
+  box-shadow: 0 0 25px 5px rgba(32, 222, 255, 0.5),
+    0 0 40px 10px rgba(255, 0, 255, 0.3);
+  border-color: #20deff;
+}
+
+/* Slytherin Theme 🐍 */
+.board-theme-slytherin {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+    linear-gradient(45deg, transparent 48%, rgba(16, 185, 129, 0.05) 49%, rgba(16, 185, 129, 0.05) 51%, transparent 52%);
+  box-shadow: 0 0 25px 5px rgba(16, 185, 129, 0.4),
+    0 0 40px 10px rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+}
+
+/* Ocean Theme 🌊 */
+.board-theme-ocean {
+  background: linear-gradient(135deg, #0c4a6e 0%, #075985 50%, #0369a1 100%);
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+    linear-gradient(90deg, transparent 48%, rgba(6, 182, 212, 0.1) 49%, rgba(6, 182, 212, 0.1) 51%, transparent 52%);
+  box-shadow: 0 0 25px 5px rgba(6, 182, 212, 0.4),
+    0 0 40px 10px rgba(14, 165, 233, 0.2);
+  border-color: #06b6d4;
+}
+
+/* Fire Theme 🔥 */
+.board-theme-fire {
+  background: linear-gradient(135deg, #7c2d12 0%, #dc2626 50%, #f97316 100%);
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.2) 0%, transparent 70%),
+    linear-gradient(45deg, transparent 48%, rgba(220, 38, 38, 0.1) 49%, rgba(220, 38, 38, 0.1) 51%, transparent 52%);
+  box-shadow: 0 0 25px 5px rgba(249, 115, 22, 0.5),
+    0 0 40px 10px rgba(220, 38, 38, 0.3);
+  border-color: #f97316;
+}
+
+/* Ice Theme ❄️ */
+.board-theme-ice {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #38bdf8 100%);
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+    linear-gradient(30deg, transparent 48%, rgba(96, 165, 250, 0.1) 49%, rgba(96, 165, 250, 0.1) 51%, transparent 52%);
+  box-shadow: 0 0 25px 5px rgba(56, 189, 248, 0.4),
+    0 0 40px 10px rgba(96, 165, 250, 0.2);
+  border-color: #38bdf8;
+}
+
+/* Neon Theme ⚡ */
+.board-theme-neon {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+  background-image: 
+    linear-gradient(45deg, transparent 48%, rgba(0, 255, 65, 0.1) 49%, rgba(0, 255, 65, 0.1) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(128, 0, 255, 0.1) 49%, rgba(128, 0, 255, 0.1) 51%, transparent 52%);
+  box-shadow: 0 0 25px 5px rgba(0, 255, 65, 0.5),
+    0 0 40px 10px rgba(128, 0, 255, 0.3);
+  border-color: #00ff41;
+}
+
+/* Blink animation for last moment warning */
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0.2;
+  }
+}
+
+.food-blink {
+  animation: blink 0.8s linear infinite;
+}
+
+/* Enhanced Theme backplates with modern styling */
+.food-default {
+  background: radial-gradient(circle at 30% 30%, #ef4444, #dc2626);
+  border: 2px solid #b91c1c;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+.food-garden {
+  background: radial-gradient(circle at 30% 30%, #facc15, #eab308);
+  border: 2px solid #ca8a04;
+  box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+}
+.food-road {
+  background: radial-gradient(circle at 30% 30%, #22c55e, #16a34a);
+  border: 2px solid #15803d;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+}
+.food-space {
+  background: radial-gradient(circle at 30% 30%, #ec4899, #db2777);
+  border: 2px solid #be185d;
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+}
+.food-cyberpunk {
+  background: radial-gradient(circle at 30% 30%, #f97316, #ea580c);
+  border: 2px solid #c2410c;
+  box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+}
+
+/* Additional modern animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    transform: rotate(-180deg) scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-up { animation: slideInUp 0.6s ease-out; }
+.animate-slide-in-right { animation: slideInRight 0.6s ease-out; }
+.animate-scale-in { animation: scaleIn 0.5s ease-out; }
+.animate-rotate-in { animation: rotateIn 0.8s ease-out; }
+.animate-fade-in-scale { animation: fadeInScale 0.4s ease-out; }
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced button hover effects */
+.btn-hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, 
+              transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+/* Enhanced snake movement animations */
+@keyframes snakeMove {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes snakeEat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2) rotate(5deg); }
+  50% { transform: scale(0.9) rotate(-5deg); }
+  75% { transform: scale(1.1) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes foodConsumed {
+  0% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.5);
+    opacity: 0.7;
+  }
+  100% { 
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes scoreUpdate {
+  0% { 
+    transform: scale(1);
+    color: inherit;
+  }
+  50% { 
+    transform: scale(1.2);
+    color: #10b981;
+  }
+  100% { 
+    transform: scale(1);
+    color: inherit;
+  }
+}
+
+@keyframes snakeGrow {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.animate-snake-move { animation: snakeMove 0.2s ease-in-out; }
+.animate-snake-eat { animation: snakeEat 0.4s ease-in-out; }
+.animate-food-consumed { animation: foodConsumed 0.3s ease-out forwards; }
+.animate-score-update { animation: scoreUpdate 0.6s ease-in-out; }
+.animate-snake-grow { animation: snakeGrow 0.3s ease-in-out; }
+
+/* Particle effects for food consumption */
+@keyframes particleExplosion {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.particle-explosion {
+  animation: particleExplosion 0.8s ease-out forwards;
+}
